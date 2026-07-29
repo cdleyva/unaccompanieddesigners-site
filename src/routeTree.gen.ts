@@ -16,6 +16,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsIdIndexRouteImport } from './routes/products.$id.index'
 import { Route as ProductsEmberwatchEmergencyDisclaimerRouteImport } from './routes/products.emberwatch.emergency-disclaimer'
+import { Route as ProductsEmberwatchDeleteAccountRouteImport } from './routes/products.emberwatch.delete-account'
 import { Route as ProductsIdTermsRouteImport } from './routes/products.$id.terms'
 import { Route as ProductsIdPrivacyRouteImport } from './routes/products.$id.privacy'
 
@@ -55,6 +56,12 @@ const ProductsEmberwatchEmergencyDisclaimerRoute =
     path: '/products/emberwatch/emergency-disclaimer',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProductsEmberwatchDeleteAccountRoute =
+  ProductsEmberwatchDeleteAccountRouteImport.update({
+    id: '/products/emberwatch/delete-account',
+    path: '/products/emberwatch/delete-account',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProductsIdTermsRoute = ProductsIdTermsRouteImport.update({
   id: '/products/$id/terms',
   path: '/products/$id/terms',
@@ -74,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/products/$id/privacy': typeof ProductsIdPrivacyRoute
   '/products/$id/terms': typeof ProductsIdTermsRoute
+  '/products/emberwatch/delete-account': typeof ProductsEmberwatchDeleteAccountRoute
   '/products/emberwatch/emergency-disclaimer': typeof ProductsEmberwatchEmergencyDisclaimerRoute
   '/products/$id/': typeof ProductsIdIndexRoute
 }
@@ -85,6 +93,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/products/$id/privacy': typeof ProductsIdPrivacyRoute
   '/products/$id/terms': typeof ProductsIdTermsRoute
+  '/products/emberwatch/delete-account': typeof ProductsEmberwatchDeleteAccountRoute
   '/products/emberwatch/emergency-disclaimer': typeof ProductsEmberwatchEmergencyDisclaimerRoute
   '/products/$id': typeof ProductsIdIndexRoute
 }
@@ -97,6 +106,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/products/$id/privacy': typeof ProductsIdPrivacyRoute
   '/products/$id/terms': typeof ProductsIdTermsRoute
+  '/products/emberwatch/delete-account': typeof ProductsEmberwatchDeleteAccountRoute
   '/products/emberwatch/emergency-disclaimer': typeof ProductsEmberwatchEmergencyDisclaimerRoute
   '/products/$id/': typeof ProductsIdIndexRoute
 }
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/products/$id/privacy'
     | '/products/$id/terms'
+    | '/products/emberwatch/delete-account'
     | '/products/emberwatch/emergency-disclaimer'
     | '/products/$id/'
   fileRoutesByTo: FileRoutesByTo
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/products/$id/privacy'
     | '/products/$id/terms'
+    | '/products/emberwatch/delete-account'
     | '/products/emberwatch/emergency-disclaimer'
     | '/products/$id'
   id:
@@ -132,6 +144,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/products/$id/privacy'
     | '/products/$id/terms'
+    | '/products/emberwatch/delete-account'
     | '/products/emberwatch/emergency-disclaimer'
     | '/products/$id/'
   fileRoutesById: FileRoutesById
@@ -144,6 +157,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ProductsIdPrivacyRoute: typeof ProductsIdPrivacyRoute
   ProductsIdTermsRoute: typeof ProductsIdTermsRoute
+  ProductsEmberwatchDeleteAccountRoute: typeof ProductsEmberwatchDeleteAccountRoute
   ProductsEmberwatchEmergencyDisclaimerRoute: typeof ProductsEmberwatchEmergencyDisclaimerRoute
   ProductsIdIndexRoute: typeof ProductsIdIndexRoute
 }
@@ -199,6 +213,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsEmberwatchEmergencyDisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/emberwatch/delete-account': {
+      id: '/products/emberwatch/delete-account'
+      path: '/products/emberwatch/delete-account'
+      fullPath: '/products/emberwatch/delete-account'
+      preLoaderRoute: typeof ProductsEmberwatchDeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$id/terms': {
       id: '/products/$id/terms'
       path: '/products/$id/terms'
@@ -224,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ProductsIdPrivacyRoute: ProductsIdPrivacyRoute,
   ProductsIdTermsRoute: ProductsIdTermsRoute,
+  ProductsEmberwatchDeleteAccountRoute: ProductsEmberwatchDeleteAccountRoute,
   ProductsEmberwatchEmergencyDisclaimerRoute:
     ProductsEmberwatchEmergencyDisclaimerRoute,
   ProductsIdIndexRoute: ProductsIdIndexRoute,
