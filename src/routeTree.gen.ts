@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsIdIndexRouteImport } from './routes/products.$id.index'
+import { Route as ProductsIdTermsRouteImport } from './routes/products.$id.terms'
 import { Route as ProductsIdPrivacyRouteImport } from './routes/products.$id.privacy'
 
 const TermsRoute = TermsRouteImport.update({
@@ -47,6 +48,11 @@ const ProductsIdIndexRoute = ProductsIdIndexRouteImport.update({
   path: '/products/$id/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsIdTermsRoute = ProductsIdTermsRouteImport.update({
+  id: '/products/$id/terms',
+  path: '/products/$id/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsIdPrivacyRoute = ProductsIdPrivacyRouteImport.update({
   id: '/products/$id/privacy',
   path: '/products/$id/privacy',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/products/$id/privacy': typeof ProductsIdPrivacyRoute
+  '/products/$id/terms': typeof ProductsIdTermsRoute
   '/products/$id/': typeof ProductsIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/products/$id/privacy': typeof ProductsIdPrivacyRoute
+  '/products/$id/terms': typeof ProductsIdTermsRoute
   '/products/$id': typeof ProductsIdIndexRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/products/$id/privacy': typeof ProductsIdPrivacyRoute
+  '/products/$id/terms': typeof ProductsIdTermsRoute
   '/products/$id/': typeof ProductsIdIndexRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/products/$id/privacy'
+    | '/products/$id/terms'
     | '/products/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/products/$id/privacy'
+    | '/products/$id/terms'
     | '/products/$id'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/products/$id/privacy'
+    | '/products/$id/terms'
     | '/products/$id/'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   ProductsIdPrivacyRoute: typeof ProductsIdPrivacyRoute
+  ProductsIdTermsRoute: typeof ProductsIdTermsRoute
   ProductsIdIndexRoute: typeof ProductsIdIndexRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/$id/terms': {
+      id: '/products/$id/terms'
+      path: '/products/$id/terms'
+      fullPath: '/products/$id/terms'
+      preLoaderRoute: typeof ProductsIdTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$id/privacy': {
       id: '/products/$id/privacy'
       path: '/products/$id/privacy'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   ProductsIdPrivacyRoute: ProductsIdPrivacyRoute,
+  ProductsIdTermsRoute: ProductsIdTermsRoute,
   ProductsIdIndexRoute: ProductsIdIndexRoute,
 }
 export const routeTree = rootRouteImport
