@@ -5,6 +5,52 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+ * ------------------------------------------------------------------
+ * Centralized admin console tokens (parent brand: gold on near-black).
+ *
+ * NOTE: the console's border tokens are named --color-edge /
+ * --color-edge-strong instead of --color-border, because the public
+ * marketing site already owns --color-border (light theme). Everything
+ * else uses the specified names. No console component contains a hex.
+ * ------------------------------------------------------------------
+ */
+@theme {
+  /* Surfaces — a strict ladder, never inverted */
+  --color-canvas: #100e0f;
+  --color-surface: #171415;
+  --color-raised: #1f1b1c;
+  --color-hover: #272223;
+  --color-edge: #322c2d;
+  --color-edge-strong: #423a3b;
+
+  /* Text */
+  --color-text: #f4efe8;
+  --color-text-secondary: #aca49e;
+  --color-text-muted: #7c7570;
+
+  /* Brand gold — the only accent */
+  --color-gold: #d4a445;
+  --color-gold-hover: #e2b55e;
+  --color-gold-pressed: #b7882f;
+  --color-gold-tint: #2b2214;
+  --color-on-gold: #2a1f08;
+
+  /* Semantic states (warning is orange on purpose — amber would read as brand gold) */
+  --color-success: #4fa971;
+  --color-success-tint: #16291e;
+  --color-warning: #e08a3c;
+  --color-warning-tint: #2e2013;
+  --color-danger: #e0574b;
+  --color-danger-tint: #2e1715;
+  --color-info: #6293d8;
+  --color-info-tint: #171f2e;
+
+  /* Console type stack — deliberately none of the products' typefaces */
+  --font-console:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/*
  * Design system definition.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
@@ -159,4 +205,17 @@
     line-height: 1.25;
     letter-spacing: -0.01em;
   }
+}
+
+/* Console root: dark scheme, single type stack, max weight 500. */
+.console-root {
+  color-scheme: dark;
+  font-family: var(--font-console);
+}
+
+.console-root h1,
+.console-root h2,
+.console-root h3,
+.console-root h4 {
+  font-weight: 500;
 }

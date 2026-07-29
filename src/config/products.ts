@@ -96,3 +96,97 @@ export const products: Product[] = [
 export const getProduct = (id?: string) => products.find((p) => p.id === id);
 
 export const isPlaceholderUrl = (url: string) => url.endsWith("_PLACEHOLDER");
+
+/* ------------------------------------------------------------------ *
+ * Centralized admin console — product registry
+ *
+ * Adding a fifth product, or replacing a placeholder palette, is a
+ * single-object edit here. No console component ever hardcodes a color.
+ *
+ * Identifier colors may only be rendered as: the 3px tile top bar, the
+ * palette strip, and the tile hover border. Never a fill, status, or text.
+ * ------------------------------------------------------------------ */
+
+export type ConsoleProduct = {
+  id: string;
+  name: string;
+  descriptor: string;
+  identifierColor: string;
+  paletteName: string | null;
+  paletteSwatches: string[];
+  paletteStatus: "confirmed" | "placeholder";
+  consoleUrl: string;
+  metrics: { label: string; value: string }[];
+  status: { label: string; tone: "success" | "warning" | "danger" | "info" };
+};
+
+export const consoleProducts: ConsoleProduct[] = [
+  {
+    id: "emberwatch",
+    name: "EmberWatch",
+    descriptor: "Personal safety check-ins",
+    identifierColor: "#B55400", // real --color-brand-cta
+    paletteName: "Inverted Fusion",
+    // #F5C547 (its gold) is deliberately excluded — it collides with the parent brand gold.
+    paletteSwatches: ["#2C2520", "#F5F0E8", "#B55400", "#A84E00", "#1A5C35"],
+    paletteStatus: "confirmed",
+    consoleUrl: "https://console.emberwatch.app",
+    metrics: [
+      { label: "Active users", value: "1,284" },
+      { label: "Check-ins today", value: "312" },
+      { label: "Open alerts", value: "2" },
+    ],
+    status: { label: "Operational", tone: "success" },
+  },
+  {
+    id: "cornerstone",
+    name: "Cornerstone",
+    descriptor: "Homeschool management",
+    identifierColor: "#1D9E75", // real "teal light" role token
+    paletteName: "Teal & Coral",
+    paletteSwatches: ["#127C71", "#E86A4F", "#E8A020", "#534AB7", "#FBFAF8"],
+    paletteStatus: "confirmed",
+    consoleUrl: "https://console.cornerstone.app",
+    metrics: [
+      { label: "Families", value: "486" },
+      { label: "Plans this week", value: "1,905" },
+      { label: "Open alerts", value: "0" },
+    ],
+    status: { label: "Operational", tone: "success" },
+  },
+  {
+    id: "rooted-and-remedied",
+    name: "Rooted & Remedied",
+    descriptor: "Heritage herbal remedies",
+    // Console derivative, NOT a brand token. The real brand green #4F6F43 read as the
+    // same family as Cornerstone's #1D9E75 when the two tiles sat side by side, so the
+    // identifier was lightened toward olive to separate them. #4F6F43 remains in the strip.
+    identifierColor: "#7A9B65",
+    paletteName: "Cream & Forest",
+    paletteSwatches: ["#F5F1E8", "#FCFAF4", "#4F6F43", "#283021", "#A12C2C"],
+    paletteStatus: "confirmed",
+    consoleUrl: "https://console.rootedandremedied.app",
+    metrics: [
+      { label: "Remedies saved", value: "7,410" },
+      { label: "Pantry items", value: "2,168" },
+      { label: "Open alerts", value: "1" },
+    ],
+    status: { label: "Degraded", tone: "warning" },
+  },
+  {
+    id: "leap-and-burrow",
+    name: "Leap and Burrow",
+    descriptor: "Farm operations",
+    // Plum: the last hue that collides with neither the other identifiers nor the semantic ramp.
+    identifierColor: "#A6455F",
+    paletteName: null,
+    paletteSwatches: [],
+    paletteStatus: "placeholder",
+    consoleUrl: "#",
+    metrics: [
+      { label: "Animals tracked", value: "—" },
+      { label: "Tasks open", value: "—" },
+    ],
+    status: { label: "Not launched", tone: "info" },
+  },
+];
