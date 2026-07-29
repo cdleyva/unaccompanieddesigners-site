@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsIdIndexRouteImport } from './routes/products.$id.index'
+import { Route as ProductsEmberwatchEmergencyDisclaimerRouteImport } from './routes/products.emberwatch.emergency-disclaimer'
 import { Route as ProductsIdTermsRouteImport } from './routes/products.$id.terms'
 import { Route as ProductsIdPrivacyRouteImport } from './routes/products.$id.privacy'
 
@@ -48,6 +49,12 @@ const ProductsIdIndexRoute = ProductsIdIndexRouteImport.update({
   path: '/products/$id/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsEmberwatchEmergencyDisclaimerRoute =
+  ProductsEmberwatchEmergencyDisclaimerRouteImport.update({
+    id: '/products/emberwatch/emergency-disclaimer',
+    path: '/products/emberwatch/emergency-disclaimer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProductsIdTermsRoute = ProductsIdTermsRouteImport.update({
   id: '/products/$id/terms',
   path: '/products/$id/terms',
@@ -67,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/products/$id/privacy': typeof ProductsIdPrivacyRoute
   '/products/$id/terms': typeof ProductsIdTermsRoute
+  '/products/emberwatch/emergency-disclaimer': typeof ProductsEmberwatchEmergencyDisclaimerRoute
   '/products/$id/': typeof ProductsIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +85,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/products/$id/privacy': typeof ProductsIdPrivacyRoute
   '/products/$id/terms': typeof ProductsIdTermsRoute
+  '/products/emberwatch/emergency-disclaimer': typeof ProductsEmberwatchEmergencyDisclaimerRoute
   '/products/$id': typeof ProductsIdIndexRoute
 }
 export interface FileRoutesById {
@@ -88,6 +97,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/products/$id/privacy': typeof ProductsIdPrivacyRoute
   '/products/$id/terms': typeof ProductsIdTermsRoute
+  '/products/emberwatch/emergency-disclaimer': typeof ProductsEmberwatchEmergencyDisclaimerRoute
   '/products/$id/': typeof ProductsIdIndexRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/products/$id/privacy'
     | '/products/$id/terms'
+    | '/products/emberwatch/emergency-disclaimer'
     | '/products/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +121,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/products/$id/privacy'
     | '/products/$id/terms'
+    | '/products/emberwatch/emergency-disclaimer'
     | '/products/$id'
   id:
     | '__root__'
@@ -120,6 +132,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/products/$id/privacy'
     | '/products/$id/terms'
+    | '/products/emberwatch/emergency-disclaimer'
     | '/products/$id/'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +144,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ProductsIdPrivacyRoute: typeof ProductsIdPrivacyRoute
   ProductsIdTermsRoute: typeof ProductsIdTermsRoute
+  ProductsEmberwatchEmergencyDisclaimerRoute: typeof ProductsEmberwatchEmergencyDisclaimerRoute
   ProductsIdIndexRoute: typeof ProductsIdIndexRoute
 }
 
@@ -178,6 +192,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/emberwatch/emergency-disclaimer': {
+      id: '/products/emberwatch/emergency-disclaimer'
+      path: '/products/emberwatch/emergency-disclaimer'
+      fullPath: '/products/emberwatch/emergency-disclaimer'
+      preLoaderRoute: typeof ProductsEmberwatchEmergencyDisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$id/terms': {
       id: '/products/$id/terms'
       path: '/products/$id/terms'
@@ -203,6 +224,8 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ProductsIdPrivacyRoute: ProductsIdPrivacyRoute,
   ProductsIdTermsRoute: ProductsIdTermsRoute,
+  ProductsEmberwatchEmergencyDisclaimerRoute:
+    ProductsEmberwatchEmergencyDisclaimerRoute,
   ProductsIdIndexRoute: ProductsIdIndexRoute,
 }
 export const routeTree = rootRouteImport
