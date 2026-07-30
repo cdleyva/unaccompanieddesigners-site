@@ -191,6 +191,30 @@ export const products: Product[] = [
     },
     status: "coming-soon",
   },
+  {
+    id: "leap-and-burrow",
+    name: "Leap and Burrow",
+    category: "Farm",
+    tagline: "Everything farm. In development.",
+    descriptor: "Everything farm. In development.",
+    description:
+      "Leap and Burrow is our farm app — animals, breeding records, feed, tasks and the day-to-day of running a smallholding. It is early in development and does not have a visual identity yet.",
+    // No palette exists yet. Nothing is invented here: the card renders in
+    // the studio's own tokens until a real identity is designed.
+    accentColor: null,
+    palette: null,
+    paletteStatus: "pending",
+    logo: "", // PLACEHOLDER
+    screenshots: [],
+    platforms: ["ios", "android"],
+    appStoreUrl: "APP_STORE_URL_PLACEHOLDER",
+    playStoreUrl: "PLAY_STORE_URL_PLACEHOLDER",
+    legal: {
+      privacy: "/products/leap-and-burrow/privacy",
+      terms: "/products/leap-and-burrow/terms",
+    },
+    status: "in-development",
+  },
 ];
 
 export const getProduct = (id?: string) => products.find((p) => p.id === id);
