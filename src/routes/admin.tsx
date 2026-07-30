@@ -50,7 +50,7 @@ function Admin() {
   }
 
   if (!session && !(typeof window !== "undefined" && window.location.search.includes("preview"))) return <AdminLogin />;
-  return <AdminDashboard email={session.user.email ?? "Signed in"} />;
+  return <AdminDashboard email={session?.user.email ?? "preview@unaccompanieddesigners.com"} />;
 }
 
 function AdminLogin() {
