@@ -95,7 +95,7 @@ function ProductPage() {
               {product.screenshots.map((src) => (
                 <div
                   key={src}
-                  className="flex h-72 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-card text-center text-xs text-muted-foreground shadow-soft"
+                  className="flex h-72 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-card text-center text-xs text-muted-foreground"
                 >
                   <img
                     src={src}
@@ -122,7 +122,7 @@ function ProductPage() {
         </section>
 
         <section className="mt-14 border-t border-border pt-6">
-          <h2 className="text-sm font-semibold text-foreground">{product.name} legal</h2>
+          <h2 className="text-sm font-medium text-foreground">{product.name} legal</h2>
           <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <li>
               <a href={product.legal.privacy} className="text-primary hover:text-primary-hover">
