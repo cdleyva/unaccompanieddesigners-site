@@ -67,8 +67,8 @@ function ProductPage() {
   return (
     <SiteLayout>
       <div
-        className="h-1 w-full"
-        style={{ backgroundColor: product.accentColor }}
+        className="h-1 w-full bg-gold"
+        style={product.accentColor ? { backgroundColor: product.accentColor } : undefined}
         aria-hidden="true"
       />
       <article className="mx-auto max-w-4xl px-5 py-12">
@@ -76,24 +76,10 @@ function ProductPage() {
           ← All apps
         </a>
 
-        <header className="mt-8 flex flex-wrap items-start gap-5">
-          <span
-            className="flex size-16 items-center justify-center rounded-xl border border-border text-xl font-semibold"
-            style={{ backgroundColor: `${product.accentColor}1a`, color: product.accentColor }}
-            aria-hidden="true"
-          >
-            {product.name.charAt(0)}
-          </span>
-          <div>
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              {product.category}
-            </p>
-            <h1 className="mt-1 text-3xl text-foreground">{product.name}</h1>
-            <p className="mt-2 text-lg text-muted-foreground">{product.tagline}</p>
-          </div>
-          <span className="ml-auto rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
-            {product.status === "live" ? "Live" : "Coming soon"}
-          </span>
+        <header className="mt-8">
+          <p className="text-[13px] text-text-muted">{product.category}</p>
+          <h1 className="mt-1 text-[28px] font-medium text-text">{product.name}</h1>
+          <p className="mt-2 text-[16px] text-text-secondary">{product.tagline}</p>
         </header>
 
         <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-foreground">
