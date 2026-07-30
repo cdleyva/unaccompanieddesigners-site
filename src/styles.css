@@ -35,6 +35,9 @@
   --color-gold-tint: #2b2214;
   --color-on-gold: #2a1f08;
 
+  /* Brush script wordmark — never below 20px, never body copy */
+  --font-script: "Sacramento", "Brush Script MT", cursive;
+
   /* Semantic states (warning is orange on purpose — amber would read as brand gold) */
   --color-success: #4fa971;
   --color-success-tint: #16291e;
