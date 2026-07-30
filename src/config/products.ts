@@ -1,12 +1,45 @@
-export type ProductStatus = "coming-soon" | "live";
+export type ProductStatus = "coming-soon" | "live" | "in-development";
+
+/**
+ * Every raw hex on this site lives in this file, inside a `palette`.
+ * Components read colors from here and never hardcode one.
+ *
+ * `paletteStatus: "pending"` means the product has no visual identity yet.
+ * Those cards render in the studio's own tokens instead of an invented
+ * palette — an honestly unfinished card, not filler.
+ */
+export type ProductPalette = {
+  /** Card background = the product's own canvas color. */
+  canvas: string;
+  /** The mock-UI preview block at the top of the card. */
+  preview: {
+    bg: string;
+    border: string;
+    title: string;
+    titleColor: string;
+    sub: string | null;
+    subColor: string;
+    pill: string | null;
+    pillBg: string;
+    pillColor: string;
+  };
+  nameColor: string;
+  descriptorColor: string;
+  actionBg: string;
+  actionText: string;
+};
 
 export type Product = {
   id: string;
   name: string;
   category: string;
   tagline: string;
+  /** One line, shown under the name on the card. */
+  descriptor: string;
   description: string;
-  accentColor: string;
+  accentColor: string | null;
+  palette: ProductPalette | null;
+  paletteStatus: "confirmed" | "pending";
   logo: string;
   screenshots: string[];
   platforms: string[];
