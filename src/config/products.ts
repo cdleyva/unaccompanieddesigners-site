@@ -268,7 +268,9 @@ export const consoleProducts: ConsoleProduct[] = [
     descriptor: "Homeschool management",
     identifierColor: "#1D9E75", // real "teal light" role token
     paletteName: "Teal & Coral",
-    paletteSwatches: ["#127C71", "#E86A4F", "#E8A020", "#534AB7", "#FBFAF8"],
+    // #534AB7 is deliberately excluded — it is reserved for in-app student
+    // achievements and must never surface outside the product.
+    paletteSwatches: ["#127C71", "#E86A4F", "#E8A020", "#0F6E56", "#FBFAF8"],
     paletteStatus: "confirmed",
     consoleUrl: "https://console.cornerstone.app",
     metrics: [
