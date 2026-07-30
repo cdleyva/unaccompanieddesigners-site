@@ -37,7 +37,7 @@ function DeleteAccount() {
           </p>
         </div>
 
-        <section className="mt-10 rounded-xl border border-border bg-card p-6 shadow-soft">
+        <section className="mt-10 rounded-xl border border-border bg-card p-6">
           <h2 className="text-lg text-foreground">Request account deletion</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             PLACEHOLDER — this form is a non-functional stub. It still needs to be wired up to the

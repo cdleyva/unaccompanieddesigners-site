@@ -1,12 +1,45 @@
-export type ProductStatus = "coming-soon" | "live";
+export type ProductStatus = "coming-soon" | "live" | "in-development";
+
+/**
+ * Every raw hex on this site lives in this file, inside a `palette`.
+ * Components read colors from here and never hardcode one.
+ *
+ * `paletteStatus: "pending"` means the product has no visual identity yet.
+ * Those cards render in the studio's own tokens instead of an invented
+ * palette — an honestly unfinished card, not filler.
+ */
+export type ProductPalette = {
+  /** Card background = the product's own canvas color. */
+  canvas: string;
+  /** The mock-UI preview block at the top of the card. */
+  preview: {
+    bg: string;
+    border: string;
+    title: string;
+    titleColor: string;
+    sub: string | null;
+    subColor: string;
+    pill: string | null;
+    pillBg: string;
+    pillColor: string;
+  };
+  nameColor: string;
+  descriptorColor: string;
+  actionBg: string;
+  actionText: string;
+};
 
 export type Product = {
   id: string;
   name: string;
   category: string;
   tagline: string;
+  /** One line, shown under the name on the card. */
+  descriptor: string;
   description: string;
-  accentColor: string;
+  accentColor: string | null;
+  palette: ProductPalette | null;
+  paletteStatus: "confirmed" | "pending";
   logo: string;
   screenshots: string[];
   platforms: string[];
@@ -28,9 +61,31 @@ export const products: Product[] = [
     name: "Rooted & Remedied",
     category: "Health & Wellness",
     tagline: "Natural remedies and herbal wellness, organized.",
+    descriptor: "A heritage field guide to traditional remedies.",
     description:
       "Rooted & Remedied helps you build and keep track of natural remedies — save favorites, manage a pantry of made remedies and on-hand ingredients, and organize everything into collections.",
-    accentColor: "#6B7F5A", // sage green — small accent only
+    accentColor: "#4F6F43",
+    // Cream & Forest. Flat only — no gradients, no shadows, no textures.
+    // #656C53 is the lightest text permitted on this canvas.
+    palette: {
+      canvas: "#F5F1E8",
+      preview: {
+        bg: "#FCFAF4",
+        border: "#E4DECF",
+        title: "Elderberry syrup",
+        titleColor: "#283021",
+        sub: "Fresh · 18 days left",
+        subColor: "#656C53",
+        pill: null,
+        pillBg: "#FCFAF4",
+        pillColor: "#515845",
+      },
+      nameColor: "#283021",
+      descriptorColor: "#515845",
+      actionBg: "#4F6F43",
+      actionText: "#FFFFFF",
+    },
+    paletteStatus: "confirmed",
     logo: "/logos/rooted-and-remedied.png", // PLACEHOLDER — replace with real logo
     screenshots: [
       "/screenshots/rr-1.png", // PLACEHOLDER
@@ -50,9 +105,32 @@ export const products: Product[] = [
     name: "EmberWatch",
     category: "Personal Safety",
     tagline: "Personal safety check-ins that reach the people who matter.",
+    descriptor: "Personal safety check-ins that reach the people who matter.",
     description:
       "EmberWatch is a personal safety and wellness check-in app. Schedule check-ins, share status with trusted contacts, and trigger emergency alerts. Higher tiers can escalate to emergency services.",
-    accentColor: "#B55400", // ember orange — small accent only
+    accentColor: "#B55400",
+    // Inverted Fusion: a light card on a dark canvas, deliberately.
+    // #E07010 is banned outright; its gold #F5C547 collides with the
+    // studio brand gold and must never appear on this site.
+    palette: {
+      canvas: "#2C2520",
+      preview: {
+        bg: "#F5F0E8",
+        border: "#D8CEBF",
+        title: "Check-in due soon",
+        titleColor: "#1C1510",
+        sub: null,
+        subColor: "#1C1510",
+        pill: "20 min",
+        pillBg: "#F5E6C8",
+        pillColor: "#7A4500",
+      },
+      nameColor: "#F5F0E8",
+      descriptorColor: "#C8B89A",
+      actionBg: "#B55400",
+      actionText: "#FFFFFF",
+    },
+    paletteStatus: "confirmed",
     logo: "/logos/emberwatch.png", // PLACEHOLDER
     screenshots: [
       "/screenshots/ew-1.png", // PLACEHOLDER
@@ -74,9 +152,31 @@ export const products: Product[] = [
     name: "Cornerstone",
     category: "Education",
     tagline: "Homeschool management, from curriculum to compliance.",
+    descriptor: "Homeschool management, from curriculum to compliance.",
     description:
       "Cornerstone helps homeschooling families plan curriculum, track schedules and attendance, stay on top of state compliance, and connect with tutors and evaluators — all in one place.",
-    accentColor: "#2455A4", // indigo — small accent only
+    accentColor: "#127C71",
+    // Teal & Coral. No beige or sandy fills. Its purple #534AB7 is
+    // reserved for in-app student achievements and never appears here.
+    palette: {
+      canvas: "#FBFAF8",
+      preview: {
+        bg: "#DCEFEC",
+        border: "#DCEFEC",
+        title: "On track",
+        titleColor: "#0F6E56",
+        sub: "142 of 180 days logged",
+        subColor: "#5E6E70",
+        pill: null,
+        pillBg: "#DCEFEC",
+        pillColor: "#0F6E56",
+      },
+      nameColor: "#1E2A32",
+      descriptorColor: "#5E6E70",
+      actionBg: "#127C71",
+      actionText: "#FFFFFF",
+    },
+    paletteStatus: "confirmed",
     logo: "/logos/cornerstone.png", // PLACEHOLDER
     screenshots: [
       "/screenshots/cs-1.png", // PLACEHOLDER
@@ -90,6 +190,30 @@ export const products: Product[] = [
       terms: "/products/cornerstone/terms",
     },
     status: "coming-soon",
+  },
+  {
+    id: "leap-and-burrow",
+    name: "Leap and Burrow",
+    category: "Farm",
+    tagline: "Everything farm. In development.",
+    descriptor: "Everything farm. In development.",
+    description:
+      "Leap and Burrow is our farm app — animals, breeding records, feed, tasks and the day-to-day of running a smallholding. It is early in development and does not have a visual identity yet.",
+    // No palette exists yet. Nothing is invented here: the card renders in
+    // the studio's own tokens until a real identity is designed.
+    accentColor: null,
+    palette: null,
+    paletteStatus: "pending",
+    logo: "", // PLACEHOLDER
+    screenshots: [],
+    platforms: ["ios", "android"],
+    appStoreUrl: "APP_STORE_URL_PLACEHOLDER",
+    playStoreUrl: "PLAY_STORE_URL_PLACEHOLDER",
+    legal: {
+      privacy: "/products/leap-and-burrow/privacy",
+      terms: "/products/leap-and-burrow/terms",
+    },
+    status: "in-development",
   },
 ];
 
@@ -144,7 +268,9 @@ export const consoleProducts: ConsoleProduct[] = [
     descriptor: "Homeschool management",
     identifierColor: "#1D9E75", // real "teal light" role token
     paletteName: "Teal & Coral",
-    paletteSwatches: ["#127C71", "#E86A4F", "#E8A020", "#534AB7", "#FBFAF8"],
+    // #534AB7 is deliberately excluded — it is reserved for in-app student
+    // achievements and must never surface outside the product.
+    paletteSwatches: ["#127C71", "#E86A4F", "#E8A020", "#0F6E56", "#FBFAF8"],
     paletteStatus: "confirmed",
     consoleUrl: "https://console.cornerstone.app",
     metrics: [

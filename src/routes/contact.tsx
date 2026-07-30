@@ -27,7 +27,7 @@ function Contact() {
           Questions about one of our apps, support, or partnerships? Email us and we'll get back
           to you.
         </p>
-        <div className="mt-8 rounded-xl border border-border bg-card p-6 shadow-soft">
+        <div className="mt-8 rounded-xl border border-border bg-card p-6">
           <p className="text-sm font-medium text-foreground">Email</p>
           <a
             href={`mailto:${studio.contactEmail}`}

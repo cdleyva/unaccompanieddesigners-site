@@ -35,6 +35,9 @@
   --color-gold-tint: #2b2214;
   --color-on-gold: #2a1f08;
 
+  /* Brush script wordmark — never below 20px, never body copy */
+  --font-script: "Sacramento", "Brush Script MT", cursive;
+
   /* Semantic states (warning is orange on purpose — amber would read as brand gold) */
   --color-success: #4fa971;
   --color-success-tint: #16291e;
@@ -69,8 +72,8 @@
   --color-primary-hover: var(--primary-hover);
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --shadow-soft: 0 1px 2px rgb(26 26 26 / 0.04), 0 8px 24px -12px rgb(26 26 26 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(26 26 26 / 0.05), 0 16px 32px -16px rgb(26 26 26 / 0.18);
+  --shadow-soft: none;
+  --shadow-lift: none;
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
@@ -94,6 +97,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
@@ -112,76 +116,47 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+ * There is no light mode. The brand is a dark brand, so the shadcn
+ * semantic layer is bound directly to the studio's near-black + gold
+ * tokens. "primary" is the brand gold; the old slate blue is gone.
+ */
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.9845 0.0026 106.45); /* #FAFAF8 */
-  --foreground: oklch(0.2178 0 0); /* #1A1A1A */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2178 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2178 0 0);
-  --primary: oklch(0.456 0.0621 247.78); /* #3A5A78 */
-  --primary-foreground: oklch(1 0 0);
-  --primary-hover: oklch(0.3853 0.0549 249.42); /* #2C4660 */
-  --secondary: oklch(0.955 0.004 106.45);
-  --secondary-foreground: oklch(0.2178 0 0);
-  --muted: oklch(0.955 0.004 106.45);
-  --muted-foreground: oklch(0.4676 0 0); /* #5A5A5A */
-  --accent: oklch(0.955 0.004 106.45);
-  --accent-foreground: oklch(0.2178 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.919 0.0071 88.65); /* #E6E4DF */
-  --input: oklch(0.919 0.0071 88.65);
-  --ring: oklch(0.456 0.0621 247.78);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.2178 0 0);
-  --sidebar-primary: oklch(0.456 0.0621 247.78);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.955 0.004 106.45);
-  --sidebar-accent-foreground: oklch(0.2178 0 0);
-  --sidebar-border: oklch(0.919 0.0071 88.65);
-  --sidebar-ring: oklch(0.456 0.0621 247.78);
-}
-
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: var(--color-canvas);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-raised);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-gold);
+  --primary-foreground: var(--color-on-gold);
+  --primary-hover: var(--color-gold-hover);
+  --secondary: var(--color-raised);
+  --secondary-foreground: var(--color-text);
+  --muted: var(--color-raised);
+  --muted-foreground: var(--color-text-secondary);
+  --accent: var(--color-hover);
+  --accent-foreground: var(--color-text);
+  --destructive: var(--color-danger);
+  --destructive-foreground: var(--color-text);
+  --border: var(--color-edge);
+  --border-strong: var(--color-edge-strong);
+  --input: var(--color-edge);
+  --ring: var(--color-gold);
+  --chart-1: var(--color-gold);
+  --chart-2: var(--color-success);
+  --chart-3: var(--color-warning);
+  --chart-4: var(--color-info);
+  --chart-5: var(--color-danger);
+  --sidebar: var(--color-surface);
+  --sidebar-foreground: var(--color-text);
+  --sidebar-primary: var(--color-gold);
+  --sidebar-primary-foreground: var(--color-on-gold);
+  --sidebar-accent: var(--color-hover);
+  --sidebar-accent-foreground: var(--color-text);
+  --sidebar-border: var(--color-edge);
+  --sidebar-ring: var(--color-gold);
 }
 
 @layer base {
@@ -190,21 +165,37 @@
   }
 
   body {
+    color-scheme: dark;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
   h1,
   h2,
   h3,
-  h4 {
-    font-weight: 600;
+  h4,
+  h5,
+  h6,
+  strong,
+  b,
+  th {
+    /* Hard rule: nothing on this site is heavier than 500. */
+    font-weight: 500;
     line-height: 1.25;
-    letter-spacing: -0.01em;
   }
+}
+
+/* The brush-script wordmark. Never below 20px, never body copy. */
+.script-wordmark {
+  font-family: var(--font-script);
+  font-weight: 400;
+  text-transform: lowercase;
+  line-height: 1;
+  color: var(--color-gold);
 }
 
 /* Console root: dark scheme, single type stack, max weight 500. */
