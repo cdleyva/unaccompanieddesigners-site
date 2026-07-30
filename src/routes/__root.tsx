@@ -83,7 +83,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "We build for the parts of life people handle themselves.",
       },
       { name: "author", content: "Unaccompanied Designers" },
-      { name: "theme-color", content: "#100E0F" },
       { property: "og:title", content: "Unaccompanied Designers" },
       {
         property: "og:description",
