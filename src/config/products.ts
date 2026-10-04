@@ -97,6 +97,7 @@ export const products: Product[] = [
     legal: {
       privacy: "/products/rooted-and-remedied/privacy",
       terms: "/products/rooted-and-remedied/terms",
+      deleteAccount: "/products/rooted-and-remedied/delete-account",
     },
     status: "coming-soon",
   },
