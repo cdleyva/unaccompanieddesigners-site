@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import type { CSSProperties, ReactNode } from "react";
 import type { Product } from "@/config/products";
 
 /**
@@ -8,7 +9,39 @@ import type { Product } from "@/config/products";
  *
  * Products with `paletteStatus: "pending"` have no identity yet, so they
  * render in the studio's own tokens instead of an invented palette.
+ *
+ * Products with `pageEnabled: false` are listed but not navigable: the card
+ * renders as a plain element rather than a link, so there is nothing to click
+ * and nothing for a crawler to follow. The route still exists — see
+ * `src/routes/products.$id.index.tsx`, which noindexes it.
  */
+
+/** Wraps the card body in a link, or in an inert div when the app isn't live. */
+function CardShell({
+  product,
+  className,
+  style,
+  children,
+}: {
+  product: Product;
+  className: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}) {
+  if (!product.pageEnabled) {
+    return (
+      <div className={className} style={style} aria-label={`${product.name} — coming soon`}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <Link to="/products/$id" params={{ id: product.id }} className={className} style={style}>
+      {children}
+    </Link>
+  );
+}
+
 export function ProductCard({ product }: { product: Product }) {
   if (!product.palette) return <PendingCard product={product} />;
 
@@ -16,9 +49,8 @@ export function ProductCard({ product }: { product: Product }) {
   const { preview } = palette;
 
   return (
-    <Link
-      to="/products/$id"
-      params={{ id: product.id }}
+    <CardShell
+      product={product}
       className="group flex flex-col rounded-xl p-5 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       style={{ backgroundColor: palette.canvas }}
     >
@@ -55,22 +87,34 @@ export function ProductCard({ product }: { product: Product }) {
         {product.descriptor}
       </p>
 
-      <span
-        className="mt-4 inline-flex w-fit rounded-[20px] px-3 py-1.5 text-[13px] font-medium transition-opacity group-hover:opacity-90"
-        style={{ backgroundColor: palette.actionBg, color: palette.actionText }}
-      >
-        Learn more
-      </span>
-    </Link>
+      {product.pageEnabled ? (
+        <span
+          className="mt-4 inline-flex w-fit rounded-[20px] px-3 py-1.5 text-[13px] font-medium transition-opacity group-hover:opacity-90"
+          style={{ backgroundColor: palette.actionBg, color: palette.actionText }}
+        >
+          Learn more
+        </span>
+      ) : (
+        <span
+          className="mt-4 inline-flex w-fit rounded-[20px] border px-3 py-1.5 text-[13px] font-medium"
+          style={{ borderColor: preview.border, color: palette.descriptorColor }}
+        >
+          Coming soon
+        </span>
+      )}
+    </CardShell>
   );
 }
 
 function PendingCard({ product }: { product: Product }) {
+  const interactive = product.pageEnabled
+    ? "transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+    : "";
+
   return (
-    <Link
-      to="/products/$id"
-      params={{ id: product.id }}
-      className="group flex flex-col rounded-xl border-[0.5px] border-border bg-surface p-5 transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+    <CardShell
+      product={product}
+      className={`group flex flex-col rounded-xl border-[0.5px] border-border bg-surface p-5 ${interactive}`}
     >
       <div
         className="rounded-lg border border-dashed border-border-strong p-3 text-[13px] text-text-muted"
@@ -80,9 +124,13 @@ function PendingCard({ product }: { product: Product }) {
       </div>
       <h3 className="mt-4 text-[16px] font-medium text-text">{product.name}</h3>
       <p className="mt-1 text-[13px] leading-normal text-text-secondary">{product.descriptor}</p>
-      <span className="mt-4 text-[13px] font-medium text-gold group-hover:text-gold-hover">
-        Follow along →
-      </span>
-    </Link>
+      {product.pageEnabled ? (
+        <span className="mt-4 text-[13px] font-medium text-gold group-hover:text-gold-hover">
+          Follow along →
+        </span>
+      ) : (
+        <span className="mt-4 text-[13px] font-medium text-text-muted">Coming soon</span>
+      )}
+    </CardShell>
   );
 }

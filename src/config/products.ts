@@ -52,6 +52,12 @@ export type Product = {
     deleteAccount?: string;
   };
   status: ProductStatus;
+  /**
+   * Whether the card and footer link through to this app's own page.
+   * false = listed but not navigable, for an app that is not launched yet.
+   * The route still exists; it is simply not advertised and is noindexed.
+   */
+  pageEnabled: boolean;
 };
 
 // Adding a new app = add one entry here. Nothing else needs to change.
@@ -100,6 +106,7 @@ export const products: Product[] = [
       deleteAccount: "/products/rooted-and-remedied/delete-account",
     },
     status: "coming-soon",
+    pageEnabled: true,
   },
   {
     id: "emberwatch",
@@ -147,6 +154,7 @@ export const products: Product[] = [
       deleteAccount: "/products/emberwatch/delete-account",
     },
     status: "coming-soon",
+    pageEnabled: false,
   },
   {
     id: "cornerstone",
@@ -191,6 +199,7 @@ export const products: Product[] = [
       terms: "/products/cornerstone/terms",
     },
     status: "coming-soon",
+    pageEnabled: false,
   },
   {
     id: "leap-and-burrow",
@@ -214,7 +223,8 @@ export const products: Product[] = [
       privacy: "/products/leap-and-burrow/privacy",
       terms: "/products/leap-and-burrow/terms",
     },
-    status: "in-development",
+    status: "coming-soon",
+    pageEnabled: false,
   },
 ];
 

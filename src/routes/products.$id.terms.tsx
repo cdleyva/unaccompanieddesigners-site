@@ -6,6 +6,10 @@ import { getLegal } from "@/content/legal";
 export const Route = createFileRoute("/products/$id/terms")({
   head: ({ params }) => {
     const name = getProduct(params.id)?.name ?? "App";
+    // Unlaunched apps keep their routes but stay out of search results.
+    const robots = getProduct(params.id)?.pageEnabled
+      ? []
+      : [{ name: "robots", content: "noindex, nofollow" }];
     const title = `${name} terms of service — Unaccompanied Designers`;
     const description = `Terms of service for the ${name} mobile app by Unaccompanied Designers.`;
     return {
@@ -14,6 +18,7 @@ export const Route = createFileRoute("/products/$id/terms")({
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        ...robots,
       ],
     };
   },

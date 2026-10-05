@@ -43,11 +43,24 @@ function SiteFooter() {
         <div>
           <p className="text-[14px] font-medium text-text">Apps</p>
           <ul className="mt-3 space-y-2">
+            {/*
+              Unlaunched apps stay listed so the studio's range is visible, but
+              they are not linked — a footer link is the easiest way to leak a
+              page that is meant to be unreachable. See `pageEnabled` in
+              src/config/products.ts.
+            */}
             {products.map((p) => (
               <li key={p.id}>
-                <Link to="/products/$id" params={{ id: p.id }} className={navLink}>
-                  {p.name}
-                </Link>
+                {p.pageEnabled ? (
+                  <Link to="/products/$id" params={{ id: p.id }} className={navLink}>
+                    {p.name}
+                  </Link>
+                ) : (
+                  <span className="text-[14px] text-text-muted">
+                    {p.name}{" "}
+                    <span className="text-[12px] text-text-muted">— coming soon</span>
+                  </span>
+                )}
               </li>
             ))}
           </ul>

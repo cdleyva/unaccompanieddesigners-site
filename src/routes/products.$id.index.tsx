@@ -5,6 +5,10 @@ import { getProduct, isPlaceholderUrl } from "@/config/products";
 export const Route = createFileRoute("/products/$id/")({
   head: ({ params }) => {
     const product = getProduct(params.id);
+    // Unlaunched apps keep their routes but stay out of search results.
+    const robots = getProduct(params.id)?.pageEnabled
+      ? []
+      : [{ name: "robots", content: "noindex, nofollow" }];
     const title = product
       ? `${product.name} — Unaccompanied Designers`
       : "App not found — Unaccompanied Designers";
@@ -15,6 +19,7 @@ export const Route = createFileRoute("/products/$id/")({
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        ...robots,
       ],
     };
   },
