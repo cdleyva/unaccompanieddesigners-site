@@ -104,14 +104,13 @@ function ProductPage() {
                 >
                   <img
                     src={src}
-                    alt={`${product.name} app screenshot placeholder`}
+                    alt={`${product.name} app screenshot`}
                     loading="lazy"
                     className="h-full w-full object-cover"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}
                   />
-                  <span className="p-3">PLACEHOLDER screenshot</span>
                 </div>
               ))}
             </div>

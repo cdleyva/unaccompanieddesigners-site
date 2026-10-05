@@ -93,10 +93,7 @@ export const products: Product[] = [
     },
     paletteStatus: "confirmed",
     logo: "/logos/rooted-and-remedied.png", // PLACEHOLDER — replace with real logo
-    screenshots: [
-      "/screenshots/rr-1.png", // PLACEHOLDER
-      "/screenshots/rr-2.png", // PLACEHOLDER
-    ],
+    screenshots: [], // add real captures here; the page shows "Screenshots coming soon." until then
     platforms: ["ios", "android"],
     appStoreUrl: "APP_STORE_URL_PLACEHOLDER",
     playStoreUrl: "PLAY_STORE_URL_PLACEHOLDER",
@@ -140,10 +137,7 @@ export const products: Product[] = [
     },
     paletteStatus: "confirmed",
     logo: "/logos/emberwatch.png", // PLACEHOLDER
-    screenshots: [
-      "/screenshots/ew-1.png", // PLACEHOLDER
-      "/screenshots/ew-2.png", // PLACEHOLDER
-    ],
+    screenshots: [], // add real captures here; the page shows "Screenshots coming soon." until then
     platforms: ["ios", "android"],
     appStoreUrl: "APP_STORE_URL_PLACEHOLDER",
     playStoreUrl: "PLAY_STORE_URL_PLACEHOLDER",
@@ -187,10 +181,7 @@ export const products: Product[] = [
     },
     paletteStatus: "confirmed",
     logo: "/logos/cornerstone.png", // PLACEHOLDER
-    screenshots: [
-      "/screenshots/cs-1.png", // PLACEHOLDER
-      "/screenshots/cs-2.png", // PLACEHOLDER
-    ],
+    screenshots: [], // add real captures here; the page shows "Screenshots coming soon." until then
     platforms: ["ios", "android"],
     appStoreUrl: "APP_STORE_URL_PLACEHOLDER",
     playStoreUrl: "PLAY_STORE_URL_PLACEHOLDER",
