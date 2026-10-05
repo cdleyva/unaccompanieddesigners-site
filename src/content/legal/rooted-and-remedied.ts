@@ -206,7 +206,7 @@ We may update this policy. If we make a material change — for example, collect
 Unaccompanied Designers LLC
 d/b/a Rooted & Remedied
 
-This policy is published at
+This policy is also published at
 [unaccompanieddesigners.com/products/rooted-and-remedied/privacy](https://www.unaccompanieddesigners.com/products/rooted-and-remedied/privacy)`;
 
 export const terms = `# Terms of Service
@@ -492,4 +492,4 @@ Rooted & Remedied is an educational reference about traditional remedies. We are
 
 For anything not about a specific app — press, partnerships, or legal — email **support@rootedandremedied.com** and we'll route it.`;
 
-export const lastUpdated = "4 October 2026";
+export const lastUpdated = "October 4, 2026";
