@@ -18,7 +18,7 @@ export const privacy = `# Privacy Policy
 An app published by **Unaccompanied Designers LLC**
 
 **Effective date:** October 4, 2026
-**Last updated:** October 4, 2026
+**Last updated:** October 28, 2026
 
 This policy explains what Rooted & Remedied collects, why, who it is shared with, and what you can do about it. It covers the Rooted & Remedied mobile application (the "App"). Unaccompanied Designers LLC ("we," "us," "our") is the controller of the information described here.
 
@@ -109,6 +109,7 @@ are the same whether or not such a signal is present.
 | Provide the App's features | Your pantry, ingredients, shopping list, favorites, collections, ratings |
 | Calculate freshness and schedule expiry reminders | Pantry dates, your time zone, your reminder preferences |
 | Unlock the tier you paid for | Entitlement status from our subscription provider |
+| Understand subscription performance in aggregate | Purchase history and entitlement status from our subscription provider |
 | Send transactional email (password reset, email confirmation) | Your email address |
 | Respond to support requests | Your correspondence and account details |
 | Keep the service secure and troubleshoot faults | Server logs |
@@ -493,3 +494,6 @@ Rooted & Remedied is an educational reference about traditional remedies. We are
 For anything not about a specific app — press, partnerships, or legal — email **support@rootedandremedied.com** and we'll route it.`;
 
 export const lastUpdated = "October 4, 2026";
+
+/** The Privacy Policy changed after the other three documents (analytics purpose, §3). */
+export const privacyLastUpdated = "October 28, 2026";
