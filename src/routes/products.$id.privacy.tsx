@@ -33,7 +33,7 @@ function ProductPrivacy() {
     <LegalPage
       title="Privacy policy"
       appName={product?.name ?? "App not found"}
-      lastUpdated={legal?.lastUpdated}
+      lastUpdated={legal?.privacyLastUpdated ?? legal?.lastUpdated}
       markdown={legal?.privacy}
     />
   );
