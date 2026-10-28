@@ -5,6 +5,8 @@ export type LegalContent = {
   terms?: string;
   deleteAccount?: string;
   lastUpdated: string;
+  /** Set when the Privacy Policy was revised separately from the others. */
+  privacyLastUpdated?: string;
 };
 
 /**
@@ -17,6 +19,7 @@ const registry: Record<string, LegalContent> = {
     terms: rootedAndRemedied.terms,
     deleteAccount: rootedAndRemedied.deleteAccount,
     lastUpdated: rootedAndRemedied.lastUpdated,
+    privacyLastUpdated: rootedAndRemedied.privacyLastUpdated,
   },
 };
 
