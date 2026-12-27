@@ -33,7 +33,7 @@ function ProductTerms() {
     <LegalPage
       title="Terms of service"
       appName={product?.name ?? "App not found"}
-      lastUpdated={legal?.lastUpdated}
+      lastUpdated={legal?.termsLastUpdated ?? legal?.lastUpdated}
       markdown={legal?.terms}
     />
   );
