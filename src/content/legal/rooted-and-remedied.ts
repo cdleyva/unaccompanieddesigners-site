@@ -215,8 +215,8 @@ export const terms = `# Terms of Service
 **Rooted & Remedied**
 An app published by **Unaccompanied Designers LLC**
 
-**Effective date:** October 4, 2026
-**Last updated:** October 4, 2026
+**Effective date:** December 26, 2026
+**Last updated:** December 26, 2026
 
 > **This app provides educational information only. It is not medical advice. Always consult a qualified healthcare provider.**
 
@@ -494,6 +494,9 @@ Rooted & Remedied is an educational reference about traditional remedies. We are
 For anything not about a specific app — press, partnerships, or legal — email **support@rootedandremedied.com** and we'll route it.`;
 
 export const lastUpdated = "October 4, 2026";
+
+/** The Terms were revised separately from the delete-account page. */
+export const termsLastUpdated = "December 26, 2026";
 
 /** The Privacy Policy changed after the other three documents (analytics purpose, §3). */
 export const privacyLastUpdated = "October 28, 2026";
