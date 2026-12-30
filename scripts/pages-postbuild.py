@@ -3,7 +3,7 @@
 
 - Writes 404.html: the prerendered "Page not found" screen for a path that
   does not exist, so unknown URLs still return HTTP 404 with the site's design.
-- Writes CNAME with the custom domain (used only once DNS points here).
+- Writes CNAME with the custom domain only when PAGES_CUSTOM_DOMAIN=1 (DNS cutover).
 - Writes .nojekyll so files and folders are served as-is.
 - Fails if any built file still mentions the retired Ember Watch privacy address.
 """
@@ -29,7 +29,12 @@ for scratch in (pathlib.Path(".pages-404"), PUBLIC / ".pages-404"):
     if scratch.exists():
         shutil.rmtree(scratch)
 
-(PUBLIC / "CNAME").write_text(DOMAIN + "\n")
+# A CNAME file makes GitHub redirect the github.io test URL to the custom
+# domain, which still points at Lovable. Only publish it at DNS cutover.
+if os.environ.get("PAGES_CUSTOM_DOMAIN") == "1":
+    (PUBLIC / "CNAME").write_text(DOMAIN + "\n")
+elif (PUBLIC / "CNAME").exists():
+    (PUBLIC / "CNAME").unlink()
 (PUBLIC / ".nojekyll").write_text("")
 if (PUBLIC / "_headers").exists():
     (PUBLIC / "_headers").unlink()  # Cloudflare/Netlify only; unused on Pages
