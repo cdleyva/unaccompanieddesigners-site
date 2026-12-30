@@ -98,14 +98,16 @@ function ProductPage() {
             <p className="mt-3 text-sm text-muted-foreground">Screenshots coming soon.</p>
           ) : (
             <div className="mt-4 flex gap-4 overflow-x-auto pb-2">
-              {product.screenshots.map((src) => (
+              {product.screenshots.map(({ src, alt }) => (
                 <div
                   key={src}
                   className="flex h-72 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-card text-center text-xs text-muted-foreground"
                 >
                   <img
-                    src={src}
-                    alt={`${product.name} app screenshot`}
+                    src={withBase(src)}
+                    alt={alt}
+                    width={540}
+                    height={960}
                     loading="lazy"
                     className="h-full w-full object-cover"
                     onError={(e) => {

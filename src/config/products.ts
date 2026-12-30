@@ -41,7 +41,7 @@ export type Product = {
   palette: ProductPalette | null;
   paletteStatus: "confirmed" | "pending";
   logo: string;
-  screenshots: string[];
+  screenshots: { src: string; alt: string }[];
   platforms: string[];
   appStoreUrl: string;
   playStoreUrl: string;
@@ -93,7 +93,13 @@ export const products: Product[] = [
     },
     paletteStatus: "confirmed",
     logo: "/logos/rooted-and-remedied.png", // PLACEHOLDER — replace with real logo
-    screenshots: [], // add real captures here; the page shows "Screenshots coming soon." until then
+    screenshots: [
+      { src: "/screenshots/rr-home.webp", alt: "Rooted & Remedied home screen with search, symptom browsing and featured remedies" },
+      { src: "/screenshots/rr-library.webp", alt: "Rooted & Remedied remedy library filtered by herb, symptom or ingredient" },
+      { src: "/screenshots/rr-ingredients.webp", alt: "Rooted & Remedied My Ingredients screen showing which remedies can be made from ingredients on hand" },
+      { src: "/screenshots/rr-pantry.webp", alt: "Rooted & Remedied pantry tracking freshness and expiry of made remedies" },
+      { src: "/screenshots/rr-favorites.webp", alt: "Rooted & Remedied favorites and collections of saved remedies" },
+    ],
     platforms: ["ios", "android"],
     appStoreUrl: "APP_STORE_URL_PLACEHOLDER",
     playStoreUrl: "PLAY_STORE_URL_PLACEHOLDER",
@@ -137,7 +143,16 @@ export const products: Product[] = [
     },
     paletteStatus: "confirmed",
     logo: "/logos/emberwatch.png", // PLACEHOLDER
-    screenshots: [], // add real captures here; the page shows "Screenshots coming soon." until then
+    screenshots: [
+      { src: "/screenshots/ew-1-home.webp", alt: "Ember Watch home screen showing the day's check-ins" },
+      { src: "/screenshots/ew-2-new-check-in.webp", alt: "Ember Watch screen for setting a check-in" },
+      { src: "/screenshots/ew-3-reminder.webp", alt: "Ember Watch check-in reminder notification on the phone" },
+      { src: "/screenshots/ew-4-calendar.webp", alt: "Ember Watch calendar view of upcoming check-ins" },
+      { src: "/screenshots/ew-5-history.webp", alt: "Ember Watch history of past check-ins" },
+      { src: "/screenshots/ew-6-export.webp", alt: "Ember Watch export of check-in records as PDF or CSV" },
+      { src: "/screenshots/ew-7-medical.webp", alt: "Ember Watch optional medical details behind a safety PIN" },
+      { src: "/screenshots/ew-8-large-text.webp", alt: "Ember Watch with large text turned on for easier reading" },
+    ],
     platforms: ["ios", "android"],
     appStoreUrl: "APP_STORE_URL_PLACEHOLDER",
     playStoreUrl: "PLAY_STORE_URL_PLACEHOLDER",
