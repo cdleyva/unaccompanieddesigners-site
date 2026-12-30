@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { getProduct, isPlaceholderUrl } from "@/config/products";
+import { withBase } from "@/lib/base-url";
 
 export const Route = createFileRoute("/products/$id/")({
   head: ({ params }) => {
@@ -77,7 +78,7 @@ function ProductPage() {
         aria-hidden="true"
       />
       <article className="mx-auto max-w-4xl px-5 py-12">
-        <a href="/#apps" className="text-sm text-primary hover:text-primary-hover">
+        <a href={withBase("/#apps")} className="text-sm text-primary hover:text-primary-hover">
           ← All apps
         </a>
 
@@ -129,19 +130,19 @@ function ProductPage() {
           <h2 className="text-sm font-medium text-foreground">{product.name} legal</h2>
           <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <li>
-              <a href={product.legal.privacy} className="text-primary hover:text-primary-hover">
+              <a href={withBase(product.legal.privacy)} className="text-primary hover:text-primary-hover">
                 Privacy policy
               </a>
             </li>
             <li>
-              <a href={product.legal.terms} className="text-primary hover:text-primary-hover">
+              <a href={withBase(product.legal.terms)} className="text-primary hover:text-primary-hover">
                 Terms of service
               </a>
             </li>
             {product.legal.emergencyDisclaimer ? (
               <li>
                 <a
-                  href={product.legal.emergencyDisclaimer}
+                  href={withBase(product.legal.emergencyDisclaimer)}
                   className="text-primary hover:text-primary-hover"
                 >
                   Emergency disclaimer
@@ -151,7 +152,7 @@ function ProductPage() {
             {product.legal.deleteAccount ? (
               <li>
                 <a
-                  href={product.legal.deleteAccount}
+                  href={withBase(product.legal.deleteAccount)}
                   className="text-primary hover:text-primary-hover"
                 >
                   Delete your account

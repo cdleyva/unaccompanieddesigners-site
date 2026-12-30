@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { withBase } from "@/lib/base-url";
 
 /**
  * A deliberately small Markdown renderer.
@@ -47,7 +48,7 @@ function inline(text: string): ReactNode[] {
       nodes.push(
         <a
           key={nextKey()}
-          href={href}
+          href={withBase(href)}
           className="text-primary underline underline-offset-2 hover:text-primary-hover"
           {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
         >

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { studio } from "@/config/studio";
 import { products } from "@/config/products";
 import { ScribbleSymbol, Wordmark } from "./Brand";
+import { withBase } from "@/lib/base-url";
 
 const navLink =
   "text-[14px] text-text-secondary transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
@@ -15,7 +16,7 @@ function SiteHeader() {
           <Wordmark size={22} />
         </Link>
         <nav className="flex items-center gap-5">
-          <a href="/#apps" className={navLink}>
+          <a href={withBase("/#apps")} className={navLink}>
             Apps
           </a>
           <Link to="/about" className={navLink} activeProps={{ className: "text-text" }}>
