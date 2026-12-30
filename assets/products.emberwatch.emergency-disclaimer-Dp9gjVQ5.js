@@ -1,0 +1,1 @@
+import{t}from"./LegalPage-De84kdC6.js";import{u as e}from"./index-DxhUyall.js";var n=e(),r=()=>n.jsx(t,{title:`Emergency disclaimer`,appName:`EmberWatch`});export{r as component};

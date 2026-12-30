@@ -1,0 +1,1 @@
+import{t}from"./LegalPage-De84kdC6.js";import{a,n}from"./rooted-and-remedied-OgMYgNay.js";import{u as r}from"./index-DxhUyall.js";var i=r(),e=()=>i.jsx(t,{title:`Support`,lastUpdated:n,markdown:a});export{e as component};

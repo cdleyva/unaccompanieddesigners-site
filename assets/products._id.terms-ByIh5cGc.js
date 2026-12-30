@@ -1,1 +1,0 @@
-import{t}from"./LegalPage-Bu4CC4GM.js";import{a,t as n,u as r}from"./index-DTbzXajm.js";import{t as i}from"./legal-8wg1eYtV.js";var e=r();function o(){let{id:r}=n.useParams(),o=a(r),s=i(r);return e.jsx(t,{title:`Terms of service`,appName:o?.name??`App not found`,lastUpdated:s?.termsLastUpdated??s?.lastUpdated,markdown:s?.terms})}export{o as component};
