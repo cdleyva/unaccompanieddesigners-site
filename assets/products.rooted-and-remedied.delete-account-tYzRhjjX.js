@@ -1,0 +1,1 @@
+import{t}from"./LegalPage-Bu4CC4GM.js";import{t as e}from"./legal-8wg1eYtV.js";import{u as n}from"./index-DTbzXajm.js";var r=n();function i(){let n=e(`rooted-and-remedied`);return r.jsx(t,{title:`Delete your account`,appName:`Rooted & Remedied`,lastUpdated:n?.lastUpdated,markdown:n?.deleteAccount})}export{i as component};

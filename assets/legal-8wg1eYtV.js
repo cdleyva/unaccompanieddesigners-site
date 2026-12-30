@@ -1,0 +1,1 @@
+import{i,n,o,r,s,t}from"./rooted-and-remedied-OgMYgNay.js";var a={"rooted-and-remedied":{privacy:r,terms:o,deleteAccount:t,lastUpdated:n,privacyLastUpdated:i,termsLastUpdated:s}};function e(i){return a[i]}export{e as t};
